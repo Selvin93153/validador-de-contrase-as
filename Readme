@@ -1,0 +1,84 @@
+
+# Sistema de Validación de Contraseñas
+
+Este proyecto implementa un **validador de contraseñas** en TypeScript que determina si una contraseña es **aceptada** o **rechazada** según ciertas reglas.
+
+---
+
+## Reglas de Validación
+
+1. La contraseña **no puede estar vacía** → `Inválida`
+2. La contraseña debe tener **longitud mínima 6 y máxima 12**
+
+   * Menos de 6 → `Rechazada: muy corta`
+   * Más de 12 → `Rechazada: muy larga`
+3. La contraseña debe contener **al menos una letra y un número**
+
+   * Si no cumple → `Rechazada: debe contener letras y números`
+4. Solo si cumple **todas las condiciones** → `Aceptada` 
+
+---
+
+## Ejemplos de Entradas y Resultados
+
+| Contraseña        | Resultado Esperado                        |
+| ----------------- | ----------------------------------------- |
+| `""`              | Inválida: contraseña vacía                |
+| `"a1b"`           | Rechazada: muy corta                      |
+| `"abcdef"`        | Rechazada: debe contener letras y números |
+| `"123456"`        | Rechazada: debe contener letras y números |
+| `"abc123"`        | Aceptada                                  |
+| `"abc123abc123"`  | Aceptada                                  |
+| `"abcddddddd"`    | Rechazada: debe contener letras y números |
+| `"abc1234567890"` | Rechazada: muy larga                      |
+
+---
+
+## Comandos para Validación
+
+### 1. Validar Clases de Equivalencia
+
+```bash
+npm test
+```
+
+### 2. Validar Análisis de Valores de Frontera
+
+```bash
+npm test
+```
+
+### 3. Validar Tablas de Decisión
+
+```bash
+npm test
+```
+
+### 4. Validar Pruebas Unitarias y Cobertura
+
+```bash
+npx jest --coverage
+```
+
+### 5. Probar la función manualmente desde la terminal
+
+```bash
+node dist/index.js "abc"
+node dist/index.js "abc123"
+node dist/index.js "123456"
+```
+
+---
+
+## 6. Cobertura del Proyecto
+
+* Clases de equivalencia (C1-C6)
+* Valores frontera (longitud 0,5,6,12,13)
+* Tablas de decisión (reglas de validación)
+* Pruebas unitarias con **cobertura 100%**
+
+---
+
+## ⚙️ Estructura del Proyecto
+
+```
